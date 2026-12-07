@@ -77,22 +77,16 @@ body {
 }
 
 .panel {
-  position: relative;
-  width: 470px;
-  padding: 24px 25px;
+  width: 800px;
+  min-height: 450px;
+  aspect-ratio: 16 / 9;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
   overflow: hidden;
-  color: #e8dada;
-
-  background:
-    radial-gradient(ellipse at center, #291417 0%, #100d10 65%, #08080a 100%);
-
-  border: 1px solid #784047;
-  outline: 1px solid #392329;
-  outline-offset: 4px;
-
-  box-shadow:
-    0 0 20px rgba(150,0,20,.25),
-    inset 0 0 35px #000;
+  position: relative;
 }
 
 /* Gothic decorations */
@@ -232,8 +226,45 @@ body {
   letter-spacing: 3px;
 }
 
-/* Animations */
 
+/* Animations */
+/* Animated Halibut */
+.halibut-image {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 150px;
+  margin: 5px auto 15px;
+}
+
+.halibut-image img {
+  width: 220px;
+  height: auto;
+  object-fit: contain;
+  transform-origin: center;
+  filter: drop-shadow(0 0 12px rgba(180, 25, 35, 0.65));
+  animation: halibutFloat 4s ease-in-out infinite,
+             halibutGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes halibutFloat {
+  0%, 100% {
+    transform: rotate(45deg) translateY(0) translateX(0);
+  }
+  50% {
+    transform: rotate(45deg) translateY(-12px) translateX(8px);
+  }
+}
+
+@keyframes halibutGlow {
+  from {
+    filter: drop-shadow(0 0 8px rgba(180, 25, 35, 0.4));
+  }
+  to {
+    filter: drop-shadow(0 0 20px rgba(220, 35, 45, 0.9));
+  }
+}
+  
 @keyframes float {
   0%, 100% { transform: translateY(0) rotate(-3deg); }
   50% { transform: translateY(-9px) rotate(3deg); }
