@@ -7,7 +7,7 @@
 
 <title>Halibut Skull Timer</title>
 
-<link href="https://fonts.googleapis.com/css2?family=MedievalSharp&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 * {
   box-sizing: border-box;
@@ -17,14 +17,48 @@ body {
   margin: 0;
   padding: 25px;
   background: transparent;
-  font-family: 'MedievalSharp', serif;
+  font-family: 'Montserrat', sans-serif;
 }
 
 .title {
-  font-family: 'UnifrakturCook', cursive;
-  font-size: 34px;
+  font-family: 'Cinzel', serif;
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+/* Halibut image */
+.halibut-image {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 10px auto 20px;
+  height: 150px;
+}
+
+.halibut-image img {
+  width: 220px;
+  height: auto;
+  object-fit: contain;
+  transform: rotate(45deg);
+  filter: drop-shadow(0 0 12px rgba(180, 25, 35, 0.65));
+}
+
+/* Countdown numbers */
+.number {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 42px;
+  font-weight: 800;
+}
+
+/* Countdown labels */
+.unit {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 16px;
+  font-weight: 800;
   letter-spacing: 2px;
-  font-weight: 700;
+  color: #ffffff;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.35);
 }
 
 .subtitle {
@@ -37,12 +71,7 @@ body {
   letter-spacing: 2px;
 }
 
-.number {
-  font-family: 'MedievalSharp', serif;
-  font-size: 30px;
-}
-
-.unit, .footer {
+.footer {
   font-family: 'MedievalSharp', serif;
   letter-spacing: 2px;
 }
@@ -259,55 +288,11 @@ body {
     </svg>
   </div>
 
-  <!-- MAIN SKULL -->
-  <div class="skull">
-    <svg viewBox="0 0 100 100">
-
-      <defs>
-        <linearGradient id="bone" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#fff0df"/>
-          <stop offset="100%" stop-color="#8f7773"/>
-        </linearGradient>
-      </defs>
-
-      <!-- Skull -->
-      <path
-        d="M50 5
-        C23 5 10 25 13 49
-        C14 64 23 70 30 76
-        L32 88 L42 88 L45 80
-        L55 80 L58 88 L68 88 L70 76
-        C79 70 87 60 87 45
-        C90 22 73 5 50 5Z"
-        fill="url(#bone)"
-        stroke="#4d3535"
-        stroke-width="2"
-      />
-
-      <!-- Eyes -->
-      <path d="M22 39 Q35 24 44 43 L40 58 L27 56Z"
-        fill="#120609"/>
-      <path d="M56 43 Q67 24 80 39 L75 56 L61 58Z"
-        fill="#120609"/>
-
-      <!-- Red eye glow -->
-      <ellipse cx="34" cy="47" rx="5" ry="3"
-        fill="#e51d37" opacity=".85"/>
-      <ellipse cx="68" cy="47" rx="5" ry="3"
-        fill="#e51d37" opacity=".85"/>
-
-      <!-- Nose -->
-      <path d="M50 58 L44 69 L56 69Z" fill="#1b0b0d"/>
-
-      <!-- Teeth -->
-      <path d="M31 75 L69 75 L68 84
-        L61 84 L58 77 L54 84
-        L46 84 L42 77 L39 84 L32 84Z"
-        fill="#f0dcd0"
-        stroke="#60494a"
-        stroke-width="1"/>
-
-    </svg>
+  <div class="halibut-image">
+    <img
+      src="https://static.wikitide.net/fischwiki/thumb/9/98/Halibut_Harpoon.png/290px-Halibut_Harpoon.png"
+      alt="Halibut Harpoon"
+    >
   </div>
 
   <div class="header">
