@@ -8,6 +8,7 @@
 <title>Halibut Skull Timer</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
 * {
   box-sizing: border-box;
@@ -20,77 +21,30 @@ body {
   font-family: 'Montserrat', sans-serif;
 }
 
-.title {
-  font-family: 'Cinzel', serif;
-  font-size: 36px;
-  font-weight: 800;
-  letter-spacing: 3px;
-}
-
-/* Halibut image */
-.halibut-image {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin: 10px auto 20px;
-  height: 150px;
-}
-
-.halibut-image img {
-  width: 220px;
-  height: auto;
-  object-fit: contain;
-  transform: rotate(45deg);
-  filter: drop-shadow(0 0 12px rgba(180, 25, 35, 0.65));
-}
-
-/* Countdown numbers */
-.number {
-  font-family: 'Montserrat', sans-serif;
-  font-size: 42px;
-  font-weight: 800;
-}
-
-/* Countdown labels */
-.unit {
-  font-family: 'Montserrat', sans-serif;
-  font-size: 16px;
-  font-weight: 800;
-  letter-spacing: 2px;
-  color: #ffffff;
-  text-shadow: 0 0 8px rgba(255, 255, 255, 0.35);
-}
-
-.subtitle {
-  font-family: 'MedievalSharp', serif;
-  letter-spacing: 4px;
-}
-
-.date {
-  font-family: 'MedievalSharp', serif;
-  letter-spacing: 2px;
-}
-
-.footer {
-  font-family: 'MedievalSharp', serif;
-  letter-spacing: 2px;
-}
-
+/* Main panel */
 .panel {
   width: 800px;
-  min-height: 450px;
+  height: 450px;
   aspect-ratio: 16 / 9;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  overflow: hidden;
   position: relative;
+  overflow: hidden;
+
+  background:
+    radial-gradient(ellipse at center, rgba(85, 20, 30, 0.35), transparent 70%),
+    linear-gradient(145deg, #1b1014 0%, #100b0e 50%, #080709 100%);
+
+  border: 2px solid #69363e;
+  box-shadow:
+    inset 0 0 35px rgba(150, 15, 35, 0.18),
+    0 0 20px rgba(120, 15, 30, 0.25);
 }
 
-/* Gothic decorations */
-
+/* Gothic corner decorations */
 .panel::before,
 .panel::after {
   content: "✦";
@@ -98,6 +52,7 @@ body {
   color: #a82e3c;
   font-size: 22px;
   animation: glow 2s infinite alternate;
+  z-index: 2;
 }
 
 .panel::before {
@@ -110,131 +65,13 @@ body {
   right: 12px;
 }
 
-/* Skull decoration */
-
-.skull {
-  width: 90px;
-  height: 90px;
-  margin: 0 auto 8px;
-  animation: float 3s ease-in-out infinite;
-  filter: drop-shadow(0 0 12px rgba(190,25,40,.5));
-}
-
-.skull svg {
-  width: 100%;
-  height: 100%;
-}
-
-/* Crossed bones */
-
-.bones {
-  position: absolute;
-  width: 65px;
-  height: 65px;
-  opacity: .35;
-  top: 35px;
-}
-
-.bones.left {
-  left: 12px;
-  animation: rotateLeft 7s ease-in-out infinite;
-}
-
-.bones.right {
-  right: 12px;
-  animation: rotateRight 7s ease-in-out infinite;
-}
-
-.bones svg {
-  width: 100%;
-  height: 100%;
-}
-
-/* Heading */
-
-.header {
-  text-align: center;
-}
-
-.subtitle {
-  font-size: 10px;
-  color: #b64a55;
-  letter-spacing: 5px;
-}
-
-.title {
-  font-size: 27px;
-  font-weight: 800;
-  letter-spacing: 4px;
-  margin: 6px 0;
-  color: #ead8d2;
-  text-shadow: 0 0 12px rgba(200,30,50,.5);
-}
-
-.date {
-  color: #9f8585;
-  font-size: 10px;
-  letter-spacing: 2px;
-  margin-bottom: 20px;
-}
-
-/* Countdown */
-
-.countdown {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 9px;
-}
-
-.time-box {
-  padding: 12px 3px;
-  text-align: center;
-  background: linear-gradient(145deg, #251519, #0c0a0c);
-  border: 1px solid #69363e;
-  box-shadow: inset 0 0 12px rgba(180,0,20,.12);
-}
-
-.number {
-  color: #f0d5d2;
-  font-size: 27px;
-  font-weight: 800;
-  text-shadow: 0 0 10px rgba(220,50,65,.5);
-  font-variant-numeric: tabular-nums;
-}
-
-.unit {
-  color: #b17b7e;
-  font-size: 8px;
-  letter-spacing: 1px;
-  margin-top: 5px;
-}
-
-.footer {
-  margin-top: 19px;
-  text-align: center;
-  font-size: 10px;
-  letter-spacing: 3px;
-  color: #bd515b;
-}
-
-.expired {
-  display: none;
-  text-align: center;
-  color: #ef5c68;
-  font-size: 16px;
-  padding: 15px;
-  letter-spacing: 3px;
-}
-
-
-/* Animations */
-/* Animated Halibut */
+/* Halibut image */
 .halibut-image {
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 150px;
-  margin: 5px auto 15px;
+  height: 145px;
+  margin: 0 auto 8px;
 }
 
 .halibut-image img {
@@ -243,16 +80,17 @@ body {
   object-fit: contain;
   transform-origin: center;
   filter: drop-shadow(0 0 12px rgba(180, 25, 35, 0.65));
-  animation: halibutFloat 4s ease-in-out infinite,
-             halibutGlow 3s ease-in-out infinite alternate;
+  animation:
+    halibutFloat 4s ease-in-out infinite,
+    halibutGlow 3s ease-in-out infinite alternate;
 }
 
 @keyframes halibutFloat {
   0%, 100% {
-    transform: rotate(45deg) translateY(0) translateX(0);
+    transform: rotate(45deg) translate(0, 0);
   }
   50% {
-    transform: rotate(45deg) translateY(-12px) translateX(8px);
+    transform: rotate(45deg) translate(8px, -12px);
   }
 }
 
@@ -264,25 +102,113 @@ body {
     filter: drop-shadow(0 0 20px rgba(220, 35, 45, 0.9));
   }
 }
-  
-@keyframes float {
-  0%, 100% { transform: translateY(0) rotate(-3deg); }
-  50% { transform: translateY(-9px) rotate(3deg); }
+
+/* Header */
+.header {
+  text-align: center;
+  position: relative;
+  z-index: 1;
 }
 
-@keyframes rotateLeft {
-  0%, 100% { transform: rotate(-15deg); }
-  50% { transform: rotate(8deg); }
+.subtitle {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: #c45b68;
+  letter-spacing: 5px;
 }
 
-@keyframes rotateRight {
-  0%, 100% { transform: rotate(15deg); }
-  50% { transform: rotate(-8deg); }
+.title {
+  font-family: 'Cinzel', serif;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 4px;
+  margin: 6px 0;
+  color: #ead8d2;
+  text-shadow: 0 0 12px rgba(200, 30, 50, 0.5);
 }
 
+.date {
+  font-family: 'Montserrat', sans-serif;
+  color: #b69a9a;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  margin-bottom: 18px;
+}
+
+/* Countdown */
+.countdown {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  width: 620px;
+  position: relative;
+  z-index: 1;
+}
+
+.time-box {
+  padding: 15px 5px;
+  text-align: center;
+
+  background: linear-gradient(145deg, #301b20, #110c0f);
+  border: 1px solid #81404a;
+  box-shadow:
+    inset 0 0 15px rgba(180, 0, 20, 0.15),
+    0 0 8px rgba(120, 15, 30, 0.15);
+}
+
+.number {
+  font-family: 'Montserrat', sans-serif;
+  color: #f0d5d2;
+  font-size: 38px;
+  font-weight: 800;
+  text-shadow: 0 0 10px rgba(220, 50, 65, 0.5);
+  font-variant-numeric: tabular-nums;
+}
+
+.unit {
+  font-family: 'Montserrat', sans-serif;
+  color: #f0b7bb;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-top: 7px;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.25);
+}
+
+/* Footer */
+.footer {
+  font-family: 'Montserrat', sans-serif;
+  margin-top: 19px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: #bd515b;
+}
+
+/* Expired message */
+.expired {
+  display: none;
+  text-align: center;
+  color: #ef5c68;
+  font-size: 16px;
+  font-weight: 800;
+  padding: 15px;
+  letter-spacing: 3px;
+}
+
+/* Animations */
 @keyframes glow {
-  from { opacity: .4; text-shadow: 0 0 3px red; }
-  to { opacity: 1; text-shadow: 0 0 15px crimson; }
+  from {
+    opacity: 0.4;
+    text-shadow: 0 0 3px red;
+  }
+  to {
+    opacity: 1;
+    text-shadow: 0 0 15px crimson;
+  }
 }
 </style>
 </head>
